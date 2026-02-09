@@ -1,0 +1,142 @@
+{{> header}}
+
+<div class="weather-container">
+    <div class="search-box">
+        <h2>Consultar Clima</h2>
+        <p>Introduce el nombre de una ciudad para obtener información detallada.</p>
+
+        {{!-- Formulario que dispara la ruta app.post("/buscar") --}}
+        <form action="/buscar" method="POST" class="form-buscar">
+            <input type="text" name="ciudad" placeholder="Ej: Puebla, Puebla" required autocomplete="off">
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+
+    {{!-- Sección de Errores --}}
+    {{#if error}}
+    <div class="alert-error">
+        <p>⚠️ {{error}}</p>
+    </div>
+    {{/if}}
+
+    {{#if lugares}}
+    <div class="options-container">
+        <h3>Seleccione una ubicación exacta:</h3>
+        <ul class="listado-lugares">
+            {{#each lugares}}
+            <li>
+                <a href="/clima/{{this.lat}}/{{this.lon}}/{{this.nombre}}" class="option-item">
+                    <span class="pin">📍</span> {{this.nombre}}
+                </a>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+    {{/if}}
+
+    {{!-- Sección de Resultados --}}
+    {{#if resultado}}
+    <div class="results-container">
+        {{> resultado }}
+    </div>
+    {{/if}}
+
+</div>
+
+<style>
+    .weather-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .search-box {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-buscar {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .form-buscar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    .form-buscar input:focus {
+        border-color: #3498db;
+    }
+
+    .form-buscar button {
+        padding: 12px 25px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .form-buscar button:hover {
+        background-color: #2980b9;
+    }
+
+    /* Estilos para la lista de opciones */
+    .options-container {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 5px solid #3498db;
+    }
+
+    .options-container h3 {
+        margin-top: 0;
+        font-size: 1.1rem;
+        color: #2c3e50;
+    }
+
+    .listado-lugares {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0 0;
+    }
+
+    .option-item {
+        display: block;
+        padding: 10px;
+        color: #34495e;
+        text-decoration: none;
+        border-bottom: 1px solid #eee;
+        transition: background 0.2s;
+    }
+
+    .option-item:hover {
+        background-color: #e9ecef;
+        color: #3498db;
+    }
+
+    .option-item .pin {
+        margin-right: 8px;
+    }
+
+    .alert-error {
+        background-color: #fee2e2;
+        color: #b91c1c;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+</style>
+
+{{> footer}}

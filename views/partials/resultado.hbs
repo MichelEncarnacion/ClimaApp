@@ -1,0 +1,81 @@
+<div class="card-clima">
+    <div class="card-header">
+        <h3>📍 {{resultado.lugar}}</h3>
+    </div>
+
+    <div class="card-body">
+        <div class="temp-principal">
+            {{resultado.temp}}°C
+        </div>
+        <p class="estado">{{resultado.estado}}</p>
+
+        <div class="detalles-grid">
+            <div class="detalle">
+                <span>Mín</span>
+                <p>{{resultado.min}}°</p>
+            </div>
+            <div class="detalle">
+                <span>Máx</span>
+                <p>{{resultado.max}}°</p>
+            </div>
+            <div class="detalle">
+                <span>Sensación</span>
+                <p>{{resultado.sensacion}}°</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-clima {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin: 20px 0;
+        border: 1px solid #eee;
+    }
+
+    .card-header {
+        background: #007bff;
+        color: white;
+        padding: 15px;
+    }
+
+    .card-body {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .temp-principal {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #333;
+    }
+
+    .estado {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666;
+        font-weight: bold;
+    }
+
+    .detalles-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+
+    .detalle span {
+        font-size: 0.8rem;
+        color: #999;
+    }
+
+    .detalle p {
+        font-weight: bold;
+        margin: 0;
+    }
+</style>

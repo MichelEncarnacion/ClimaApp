@@ -1,0 +1,85 @@
+{{> header}}
+
+<div class="container">
+    <div class="header-historial">
+        <h2>Historial de Consultas</h2>
+        <p>Estas son las últimas ciudades que has consultado.</p>
+    </div>
+
+    <div class="listado-historial">
+        {{#if historial}}
+        <ul class="list-group">
+            {{#each historial}}
+            <li class="list-item">
+                <span class="pin">📍</span>
+                <span class="city-name">{{this}}</span>
+                <span class="date">{{../nombre}} - Consulta reciente</span>
+            </li>
+            {{/each}}
+        </ul>
+        {{else}}
+        <div class="alert-info">
+            <p>Aún no has realizado ninguna búsqueda. <a href="/">¡Busca una ciudad ahora!</a></p>
+        </div>
+        {{/if}}
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn-back">← Volver al buscador</a>
+    </div>
+</div>
+
+<style>
+    .header-historial {
+        margin-bottom: 2rem;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+    }
+
+    .list-group {
+        list-style: none;
+        padding: 0;
+    }
+
+    .list-item {
+        background: white;
+        margin-bottom: 10px;
+        padding: 15px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s;
+    }
+
+    .list-item:hover {
+        transform: translateX(10px);
+        background: #f0f7ff;
+    }
+
+    .pin {
+        margin-right: 15px;
+        font-size: 1.2rem;
+    }
+
+    .city-name {
+        font-weight: bold;
+        flex-grow: 1;
+        color: #2c3e50;
+    }
+
+    .date {
+        font-size: 0.8rem;
+        color: #95a5a6;
+    }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 20px;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+
+{{> footer}}
