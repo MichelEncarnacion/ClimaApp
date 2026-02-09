@@ -1,61 +1,30 @@
-🌦️ Weather Search App (Node.js + Express)
-Una aplicación web moderna y eficiente para consultar el clima en tiempo real de cualquier ciudad del mundo. Utiliza Handlebars para el renderizado dinámico, Mapbox para la geolocalización precisa y OpenWeatherMap para obtener datos meteorológicos detallados.
+# 🌦️ Weather Search App
 
-✨ Características
-Búsqueda Inteligente: Encuentra ciudades exactas utilizando la API de Geocoding de Mapbox.
+Una aplicación web dinámica construida con **Node.js** y **Express** que permite a los usuarios buscar el clima de cualquier ubicación en el mundo con precisión quirúrgica.
 
-Selección de Ubicación: Si hay varios lugares con el mismo nombre, la app permite elegir el correcto de una lista desplegable.
+## 🚀 Funcionalidades
 
-Datos en Tiempo Real: Proporciona temperatura actual, sensación térmica, temperaturas mínimas/máximas y el estado del cielo.
+- **Geocoding Avanzado:** Integración con Mapbox para sugerir ubicaciones exactas basadas en la entrada del usuario.
+- **Resultados en Tiempo Real:** Datos climáticos detallados (temperatura, sensación térmica, máximas y mínimas) vía OpenWeatherMap.
+- **Persistencia de Datos:** Sistema de historial de búsquedas guardado localmente en formato JSON.
+- **Interfaz Dinámica:** Renderizado del lado del servidor utilizando Handlebars (HBS) con una navegación fluida entre selección de ciudad y resultados.
+- **Diseño Moderno:** Interfaz limpia, responsiva y fácil de usar.
 
-Historial de Búsquedas: Almacena de forma persistente las últimas ciudades consultadas en un archivo JSON local.
+## 🛠️ Tecnologías
 
-Interfaz Responsiva: Diseño limpio y adaptativo con estilos modernos.
+* **Backend:** Node.js, Express.
+* **Frontend:** Handlebars (HBS), CSS3.
+* **APIs:** * [Mapbox](https://www.mapbox.com/) (Localización).
+    * [OpenWeatherMap](https://openweathermap.org/) (Meteorología).
+* **Herramientas:** Axios, Dotenv, FS (File System).
 
-🛠️ Tecnologías Utilizadas
-Backend: Node.js & Express.
+## 📋 Requisitos Previos
 
-Frontend: Handlebars (HBS) con Partials y CSS3.
+Antes de comenzar, asegúrate de tener instalados:
+- [Node.js](https://nodejs.org/) (versión 14 o superior)
+- [NPM](https://www.npmjs.com/)
 
-APIs: * Mapbox API (Geolocalización).
+## ⚙️ Configuración
+   npm install
 
-OpenWeatherMap API (Clima).
-
-Persistencia: File System (FS) para almacenamiento en base de datos JSON.
-
-Gestión de Entorno: Dotenv para la seguridad de las API Keys.
-
-🚀 Instalación y Configuración
-Clonar el repositorio:
-
-Bash
-git clone https://github.com/tu-usuario/nombre-de-tu-repo.git
-cd nombre-de-tu-repo
-Instalar dependencias:
-
-Bash
-npm install
-Configurar variables de entorno: Crea un archivo .env en la raíz del proyecto y añade tus credenciales:
-
-Fragmento de código
-PORT=3000
-MAPBOX_KEY=tu_token_de_mapbox
-OPENWHETER=tu_token_de_openweathermap
-Ejecutar la aplicación:
-
-Bash
-npm start
-Luego, abre tu navegador en http://localhost:8080.
-
-📂 Estructura del Proyecto
-app.js: Servidor Express y manejo de rutas.
-
-/modelos: Lógica de clases para búsquedas y consultas de API.
-
-/views: Plantillas de Handlebars (HBS) y fragmentos (partials).
-
-/public: Archivos estáticos (CSS, Imágenes).
-
-/db: Almacenamiento persistente del historial.
-
-Desarrollado por Michel Encarnacion 🚀
+   
